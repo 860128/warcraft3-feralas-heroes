@@ -11735,7 +11735,7 @@ function BuffExp_ApplyAllBuffs takes unit caster, unit tgt returns nothing
     set tx = GetUnitX(tgt)
     set ty = GetUnitY(tgt)
 
-    // 施加 9 大经典主动强化 Buff（严格不含魔免，且隐藏光环不外泄周围）
+    // 施加 8 大经典主动强化 Buff（严格不含魔免、移除灵魂链，且隐藏光环不外泄周围）
     call BuffExp_CastTarget(owner, tgt, 'A06C', "bloodlust")
     call BuffExp_CastTarget(owner, tgt, 'A06D', "innerfire")
     call BuffExp_CastTarget(owner, tgt, 'A06E', "unholyfrenzy")
@@ -11743,12 +11743,11 @@ function BuffExp_ApplyAllBuffs takes unit caster, unit tgt returns nothing
     call BuffExp_CastImmediate(owner, tx, ty, 'A070', "roar")
     call BuffExp_CastTarget(owner, tgt, 'A071', "rejuvination")
     call BuffExp_CastTarget(owner, tgt, 'A072', "lightningshield")
-    call BuffExp_CastTarget(owner, tgt, 'A073', "spiritlink")
     call BuffExp_CastTarget(owner, tgt, 'A074', "invisibility")
 
     call DestroyEffect(AddSpecialEffectTarget("Abilities\\Spells\\Human\\Resurrect\\ResurrectTarget.mdl", tgt, "origin"))
     if caster != null then
-        call DisplayTimedTextToPlayer(GetOwningPlayer(caster), 0, 0, 7.0, "|cff00ff80【八卦 · 乾天！】|r |cffffcc00" + GetUnitName(tgt) + "|r 已得乾天垂象，获得 9 大满级光环 + 9 大主动强化（持续 45 秒，不含魔免）！")
+        call DisplayTimedTextToPlayer(GetOwningPlayer(caster), 0, 0, 7.0, "|cff00ff80【八卦 · 乾天！】|r |cffffcc00" + GetUnitName(tgt) + "|r 已得乾天垂象，获得 9 大满级光环 + 8 大主动强化（持续 45 秒，无灵魂链，不含魔免）！")
     endif
     set owner = null
 endfunction
@@ -13496,6 +13495,7 @@ function SM_CastSealMountain takes unit caster, unit tgt returns nothing
 
     call DestroyEffect(AddSpecialEffect("Abilities\\Spells\\Undead\\DarkRitual\\DarkRitualTarget.mdl", udg_SM_ReturnX, udg_SM_ReturnY))
 
+    call UnitRemoveAbility(tgt, 'Bspl')
     set vPid = GetPlayerId(victimP)
     set combatV = SM_GetCombatHandle(tgt)
     if vPid >= 0 and vPid <= 15 and udg_Maho_InEgg[vPid] and udg_Maho_EggUnit[vPid] != null then
